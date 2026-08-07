@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GovernX Dashboard - View compliance scores, risk metrics, vulnerability trends, and security alerts.">
+    <meta name="keywords" content="GovernX, dashboard, compliance, risk, security, cloud">
+    <meta name="author" content="GovernX Team">
+    <title>Dashboard - GovernX</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="static/icons/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== Loading Screen ===== -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-logo">GovernX</div>
+            <div class="loader-bar"></div>
+            <p style="color: #6b7280; font-size: 0.9rem;">Loading Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- ===== Scroll Progress Bar ===== -->
+    <div id="scroll-progress"></div>
+
+    <!-- ===== Dashboard Wrapper ===== -->
+    <div class="dashboard-wrapper">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+                <h4>GovernX</h4>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-label">Main</li>
+                <li class="menu-item">
+                    <a href="index.html" class="menu-link"><i class="fas fa-home"></i>Home</a>
+                </li>
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link active"><i class="fas fa-gauge-high"></i>Dashboard</a>
+                </li>
+                <li class="menu-item">
+                    <a href="features.html" class="menu-link"><i class="fas fa-cog"></i>Features</a>
+                </li>
+                <li class="menu-label">Management</li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link"><i class="fas fa-cloud"></i>Cloud Resources</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link"><i class="fas fa-bug"></i>Vulnerabilities <span class="menu-badge">5</span></a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link"><i class="fas fa-file-pdf"></i>Reports</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link"><i class="fas fa-bell"></i>Alerts <span class="menu-badge">3</span></a>
+                </li>
+                <li class="menu-label">Account</li>
+                <li class="menu-item">
+                    <a href="login.html" class="menu-link"><i class="fas fa-sign-in-alt"></i>Login</a>
+                </li>
+                <li class="menu-item">
+                    <a href="register.html" class="menu-link"><i class="fas fa-user-plus"></i>Register</a>
+                </li>
+                <li class="menu-item">
+                    <a href="contact.html" class="menu-link"><i class="fas fa-envelope"></i>Contact</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ===== Main Content ===== -->
+        <main class="dashboard-main" style="background-image: radial-gradient(circle at 20% 50%, rgba(0,212,255,0.04) 0%, transparent 50%), linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; position: relative;">
+            <canvas id="dashboard-3d-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+
+            <!-- ===== Dashboard Header ===== -->
+            <div class="dashboard-header">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="sidebar-toggle" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 style="font-size: 1.6rem; font-weight: 700; color: #f1f5f9; margin: 0;">Security Dashboard</h1>
+                        <p style="color: #64748b; font-size: 0.85rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.5); display: inline-block;"></span>
+                            System Online • Last scan: 2 hours ago
+                        </p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="header-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="header-notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </div>
+                    <button class="dashboard-theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-gradient btn-sm">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== Stat Cards ===== -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6" data-aos="fade-up">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="fas fa-shield-halved"></i></div>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up me-1"></i>+5%</span>
+                        </div>
+                        <div class="stat-value">72%</div>
+                        <div class="stat-label">Compliance Score</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <span class="stat-trend down"><i class="fas fa-arrow-down me-1"></i>-3%</span>
+                        </div>
+                        <div class="stat-value">28%</div>
+                        <div class="stat-label">Risk Score</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="fas fa-cloud"></i></div>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up me-1"></i>+12</span>
+                        </div>
+                        <div class="stat-value">1,284</div>
+                        <div class="stat-label">Cloud Resources</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="fas fa-bug"></i></div>
+                            <span class="stat-trend down"><i class="fas fa-arrow-down me-1"></i>-2</span>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Critical Issues</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Charts Row 1 ===== -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-4 col-lg-6" data-aos="fade-right">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h6 class="chart-title">Compliance Status</h6>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="compliance-pie-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-6" data-aos="fade-left">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h6 class="chart-title">Vulnerability Analysis</h6>
+                            <div class="chart-actions">
+                                <button class="btn active" data-factor="1">All</button>
+                                <button class="btn" data-factor="1.2">12M</button>
+                                <button class="btn" data-factor="1.5">6M</button>
+                                <button class="btn" data-factor="2">30D</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="vulnerability-bar-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Charts Row 2 ===== -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h6 class="chart-title">Security Trend</h6>
+                            <div class="chart-actions">
+                                <button class="btn active" data-factor="1">Annual</button>
+                                <button class="btn" data-factor="1.3">Q4</button>
+                                <button class="btn" data-factor="1.6">Q1</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="security-trend-line-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6" data-aos="fade-left">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h6 class="chart-title">Risk Assessment</h6>
+                            <div class="chart-actions">
+                                <button class="btn active" data-factor="1">8W</button>
+                                <button class="btn" data-factor="1.2">12W</button>
+                                <button class="btn" data-factor="1.5">6M</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="risk-area-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Compliance Progress & Activities ===== -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-4 col-lg-6" data-aos="fade-up">
+                    <div class="compliance-card">
+                        <h6 class="mb-4"><i class="fas fa-chart-simple me-2" style="color: #00d4ff;"></i>NIST Compliance Progress</h6>
+                        <div class="compliance-item">
+                            <div class="compliance-header">
+                                <span class="compliance-name">Identify</span>
+                                <span class="compliance-percent">80%</span>
+                            </div>
+                            <div class="compliance-progress">
+                                <div class="progress-bar" data-width="80" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-header">
+                                <span class="compliance-name">Protect</span>
+                                <span class="compliance-percent">75%</span>
+                            </div>
+                            <div class="compliance-progress">
+                                <div class="progress-bar" data-width="75" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-header">
+                                <span class="compliance-name">Detect</span>
+                                <span class="compliance-percent">68%</span>
+                            </div>
+                            <div class="compliance-progress">
+                                <div class="progress-bar" data-width="68" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-header">
+                                <span class="compliance-name">Respond</span>
+                                <span class="compliance-percent">70%</span>
+                            </div>
+                            <div class="compliance-progress">
+                                <div class="progress-bar" data-width="70" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-header">
+                                <span class="compliance-name">Recover</span>
+                                <span class="compliance-percent">65%</span>
+                            </div>
+                            <div class="compliance-progress">
+                                <div class="progress-bar" data-width="65" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h6 class="card-title"><i class="fas fa-clock me-2" style="color: #00d4ff;"></i>Recent Activities</h6>
+                            <a href="#" class="card-link">View All <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                        <ul class="activity-list">
+                            <li class="activity-item">
+                                <div class="activity-icon success"><i class="fas fa-shield-halved"></i></div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Security scan completed</div>
+                                    <div class="activity-time">2 hours ago • 1,284 resources scanned</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon danger"><i class="fas fa-bug"></i></div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Critical vulnerability detected</div>
+                                    <div class="activity-time">3 hours ago • S3 bucket public access</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Configuration change detected</div>
+                                    <div class="activity-time">5 hours ago • Security group modified</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon success"><i class="fas fa-file-pdf"></i></div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Compliance report generated</div>
+                                    <div class="activity-time">1 day ago • Q3 compliance report</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon info"><i class="fas fa-user"></i></div>
+                                <div class="activity-content">
+                                    <div class="activity-title">New user added</div>
+                                    <div class="activity-time">1 day ago • User jsmith@company.com</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Scan Results & Alerts ===== -->
+            <div class="row g-4">
+                <div class="col-xl-8 col-lg-12" data-aos="fade-up">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h6 class="card-title"><i class="fas fa-search me-2" style="color: #00d4ff;"></i>Latest Scan Results</h6>
+                            <a href="#" class="card-link">More Details <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="scan-table">
+                                <thead>
+                                    <tr>
+                                        <th>Resource</th>
+                                        <th>Provider</th>
+                                        <th>Severity</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><i class="fas fa-database me-2 text-warning"></i>prod-db-01</td>
+                                        <td>AWS</td>
+                                        <td><span class="status-badge critical">Critical</span></td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-shield-halved me-2 text-info"></i>web-app-sg</td>
+                                        <td>AWS</td>
+                                        <td><span class="status-badge high">High</span></td>
+                                        <td>In Progress</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-folder me-2 text-success"></i>data-bucket</td>
+                                        <td>Azure</td>
+                                        <td><span class="status-badge critical">Critical</span></td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-memory me-2 text-info"></i>app-server-02</td>
+                                        <td>GCP</td>
+                                        <td><span class="status-badge medium">Medium</span></td>
+                                        <td>Resolved</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-key me-2 text-warning"></i>iam-role-admin</td>
+                                        <td>AWS</td>
+                                        <td><span class="status-badge high">High</span></td>
+                                        <td>In Progress</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-cloud me-2 text-success"></i>api-gateway</td>
+                                        <td>Azure</td>
+                                        <td><span class="status-badge low">Low</span></td>
+                                        <td>Passed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h6 class="card-title"><i class="fas fa-bell me-2" style="color: #00d4ff;"></i>Security Alerts</h6>
+                            <a href="#" class="card-link">All Alerts</a>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon critical"><i class="fas fa-bug"></i></div>
+                            <div class="alert-content">
+                                <div class="alert-title">Public S3 Bucket</div>
+                                <div class="alert-desc">Bucket data-bucket is publicly accessible</div>
+                            </div>
+                            <div class="alert-time">2h ago</div>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon critical"><i class="fas fa-server"></i></div>
+                            <div class="alert-content">
+                                <div class="alert-title">Unencrypted Database</div>
+                                <div class="alert-desc">Database prod-db-01 has encryption disabled</div>
+                            </div>
+                            <div class="alert-time">5h ago</div>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon warning"><i class="fas fa-key"></i></div>
+                            <div class="alert-content">
+                                <div class="alert-title">Overly Permissive IAM</div>
+                                <div class="alert-desc">Role iam-role-admin has admin access</div>
+                            </div>
+                            <div class="alert-time">1d ago</div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <div class="d-flex justify-content-center gap-2 flex-wrap align-items-center">
+                                <select id="report-format" class="form-select form-select-sm" style="width: auto; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: var(--white); border-radius: 10px;">
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                                <a href="#" class="btn btn-report" id="download-report" data-format="csv">
+                                    <i class="fas fa-download"></i> Download Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===== Back to Top Button ===== -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/theme.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

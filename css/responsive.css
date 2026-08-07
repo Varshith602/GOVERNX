@@ -1,0 +1,520 @@
+/* ============================================
+   GOVERNX - Responsive Stylesheet
+   ============================================ */
+
+/* ===== Extra Large Screens (1200px and up) ===== */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* ===== Large Screens (992px to 1199px) ===== */
+@media (max-width: 1199px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero .subheading {
+    font-size: 1.3rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .stat-item .stat-number {
+    font-size: 2.5rem;
+  }
+}
+
+/* ===== Medium Screens (768px to 991px) ===== */
+@media (max-width: 991px) {
+  /* Navigation */
+  .navbar-collapse {
+    background: var(--dark-navy-2);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  body[data-theme="light"] .navbar-collapse {
+    background: var(--white);
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.75rem 1rem;
+    margin: 0;
+  }
+
+  .navbar-nav .nav-link::after {
+    display: none;
+  }
+
+  .navbar-nav .nav-link:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  .navbar .btn-gradient,
+  .navbar .btn-outline-cyan {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    text-align: center;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 60px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero .subheading {
+    font-size: 1.2rem;
+  }
+
+  .hero-visual {
+    margin-top: 3rem;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+  }
+
+  /* Workflow */
+  .workflow-timeline::before {
+    left: 20px;
+  }
+
+  .workflow-item {
+    width: 100%;
+    left: 0 !important;
+    text-align: left !important;
+    padding-left: 60px;
+    padding-right: 20px;
+  }
+
+  .workflow-item .workflow-dot {
+    left: 10px !important;
+    right: auto !important;
+  }
+
+  /* Sections */
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .page-header {
+    padding: 130px 0 60px;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+  }
+
+  /* About */
+  .about-image {
+    margin-bottom: 3rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 60px 0 0;
+  }
+
+  .footer .col-lg-3,
+  .footer .col-md-6 {
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== Small Screens (576px to 767px) ===== */
+@media (max-width: 767px) {
+  /* Hero */
+  .hero {
+    padding: 90px 0 50px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero .subheading {
+    font-size: 1.1rem;
+  }
+
+  .hero .description {
+    font-size: 1rem;
+  }
+
+  .hero-buttons .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    margin-right: 0;
+  }
+
+  .hero-stats {
+    gap: 1.5rem;
+  }
+
+  .hero-stat .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .hero-stat .stat-label {
+    font-size: 0.8rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .section-header p {
+    font-size: 0.95rem;
+  }
+
+  /* Stats */
+  .stats-section {
+    padding: 60px 0;
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+  }
+
+  .stat-item .stat-number {
+    font-size: 2rem;
+  }
+
+  /* Newsletter */
+  .newsletter-section {
+    padding: 60px 0;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form .btn {
+    width: 100%;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 60px 0;
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 110px 0 50px;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .page-header p {
+    font-size: 0.95rem;
+  }
+
+  /* Auth */
+  .auth-section {
+    padding: 100px 0 60px;
+  }
+
+  .auth-card {
+    padding: 2rem;
+  }
+
+  /* Error */
+  .error-code {
+    font-size: 5rem;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+
+  /* Floating elements */
+  .floating-card {
+    display: none;
+  }
+
+  /* Chat */
+  #chat-window {
+    width: calc(100% - 60px);
+    left: 30px;
+  }
+
+  /* Back to top */
+  #back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Chat button */
+  #chat-button {
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+}
+
+/* ===== Extra Small Screens (up to 575px) ===== */
+@media (max-width: 575px) {
+  /* Hero */
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero .subheading {
+    font-size: 1rem;
+  }
+
+  .hero .description {
+    font-size: 0.95rem;
+  }
+
+  .hero-badge {
+    font-size: 0.8rem;
+  }
+
+  .hero-stats {
+    gap: 1rem;
+  }
+
+  .hero-stat .stat-number {
+    font-size: 1.3rem;
+  }
+
+  /* Section headers */
+  .section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .section-header .section-tag {
+    font-size: 0.8rem;
+  }
+
+  /* Feature cards */
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  /* Workflow */
+  .workflow-item {
+    padding-left: 50px;
+    padding-right: 10px;
+  }
+
+  .workflow-item .workflow-content {
+    padding: 1rem;
+  }
+
+  /* Team */
+  .team-card {
+    padding: 1.5rem;
+  }
+
+  .team-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  .team-avatar::after {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* Roadmap */
+  .roadmap-card {
+    padding: 1.5rem;
+  }
+
+  /* Contact */
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .map-container iframe {
+    height: 300px;
+  }
+
+  /* Auth */
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .social-login {
+    flex-direction: column;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 50px 0 0;
+  }
+
+  .footer-bottom {
+    font-size: 0.85rem;
+  }
+
+  /* Error */
+  .error-code {
+    font-size: 4rem;
+  }
+
+  /* Search */
+  .search-container {
+    max-width: 200px;
+  }
+
+  /* Dashboard */
+  .dashboard-main {
+    padding: 1rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .chart-container {
+    height: 220px;
+  }
+
+  .scan-table {
+    font-size: 0.8rem;
+  }
+
+  .scan-table th,
+  .scan-table td {
+    padding: 0.75rem;
+  }
+
+  .header-search {
+    display: none;
+  }
+}
+
+/* ===== Landscape Orientation ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 100px 0 60px;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .auth-section {
+    min-height: auto;
+    padding: 100px 0 60px;
+  }
+
+  .error-section {
+    min-height: auto;
+    padding: 100px 0;
+  }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  .navbar,
+  .footer,
+  #back-to-top,
+  #chat-button,
+  #chat-window,
+  .floating-card,
+  .hero-visual {
+    display: none !important;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--text-dark);
+  }
+
+  .section {
+    padding: 20px 0;
+  }
+
+  .dashboard-sidebar {
+    display: none;
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+    padding: 0;
+  }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== High Contrast ===== */
+@media (prefers-contrast: high) {
+  :root {
+    --cyan: #00b8d9;
+    --text-light: #4a5568;
+  }
+}
+
+/* ===== Dark Mode Specific ===== */
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --dark-navy: #0a1628;
+    --dark-navy-2: #0f1f3d;
+    --text-dark: #ffffff;
+    --text-light: #a0aec0;
+  }
+}

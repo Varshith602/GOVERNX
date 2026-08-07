@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GovernX Features - Cloud scanner, security gap detection, NIST mapping, risk calculator, compliance dashboard, and more.">
+    <meta name="keywords" content="GovernX, features, cloud scanner, NIST, risk calculator, compliance dashboard">
+    <meta name="author" content="GovernX Team">
+    <title>Features - GovernX</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="static/icons/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ===== Loading Screen ===== -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-logo">GovernX</div>
+            <div class="loader-bar"></div>
+            <p style="color: #6b7280; font-size: 0.9rem;">Securing Your Cloud...</p>
+        </div>
+    </div>
+
+    <!-- ===== Scroll Progress Bar ===== -->
+    <div id="scroll-progress"></div>
+
+    <!-- ===== Navigation Bar ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shield-halved brand-icon"></i>
+                GovernX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-outline-cyan btn-sm">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="register.html" class="btn btn-gradient btn-sm">Register</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Page Header ===== -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Features</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Comprehensive security tools to protect your cloud infrastructure</p>
+            <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active">Features</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Core Features ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Core Features</span>
+                <h2>Everything You Need for Cloud Security</h2>
+                <p>Powerful tools designed to detect, assess, and remediate security risks in your cloud environment.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Cloud Configuration Scanner -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                        <h3>Cloud Configuration Scanner</h3>
+                        <p>Automatically scans all cloud resources for misconfigurations, open ports, insecure settings, and compliance violations across AWS, Azure, and GCP.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2 p-2">AWS</span>
+                            <span class="badge bg-primary me-2 p-2">Azure</span>
+                            <span class="badge bg-danger p-2">GCP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Gap Detection -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bug"></i></div>
+                        <h3>Security Gap Detection</h3>
+                        <p>Identifies vulnerabilities in your cloud infrastructure including exposed data, weak authentication, missing encryption, and outdated security policies.</p>
+                    </div>
+                </div>
+
+                <!-- NIST Mapping -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-map"></i></div>
+                        <h3>NIST Framework Mapping</h3>
+                        <p>Every finding is automatically mapped to the NIST Cybersecurity Framework functions: Identify, Protect, Detect, Respond, and Recover.</p>
+                    </div>
+                </div>
+
+                <!-- Risk Calculator -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Risk Calculator</h3>
+                        <p>Calculates comprehensive risk scores based on vulnerability severity, exploitability metrics, business impact, and threat intelligence.</p>
+                    </div>
+                </div>
+
+                <!-- Compliance Dashboard -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h3>Compliance Dashboard</h3>
+                        <p>Interactive dashboard displaying compliance scores, risk metrics, vulnerability trends, and security posture with real-time visualization.</p>
+                    </div>
+                </div>
+
+                <!-- Report Generator -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h3>Report Generator</h3>
+                        <p>Generate professional PDF reports with executive summaries, detailed findings, NIST compliance mapping, and remediation recommendations.</p>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Smart Recommendations</h3>
+                        <p>Get prioritized remediation steps based on risk severity and business impact, with clear instructions for security teams to fix vulnerabilities.</p>
+                    </div>
+                </div>
+
+                <!-- Secure Authentication -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                        <h3>Secure Authentication</h3>
+                        <p>Enterprise-grade authentication with role-based access control (RBAC), multi-factor authentication (MFA), and single sign-on (SSO) support.</p>
+                    </div>
+                </div>
+
+                <!-- Real-time Monitoring -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Real-time Monitoring</h3>
+                        <p>24/7 continuous monitoring with instant alerts for new vulnerabilities, configuration changes, and security threats in your cloud environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Detailed Features ===== -->
+    <section class="section mission-vision">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Advanced Capabilities</span>
+                <h2>Advanced Security Capabilities</h2>
+                <p>Go beyond basic scanning with our advanced security intelligence features.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-network-wired"></i></div>
+                        <h5>Network Security Analysis</h5>
+                        <p>Deep analysis of network configurations, security groups, firewall rules, and network access controls to identify exposed services and open ports.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-database"></i></div>
+                        <h5>Storage Bucket Security</h5>
+                        <p>Comprehensive audit of cloud storage (S3, Azure Blob, GCS) for public access, encryption, versioning, and lifecycle policies.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-key"></i></div>
+                        <h5>IAM & Access Management</h5>
+                        <p>Review of Identity and Access Management configurations, detecting excessive permissions, unused roles, and security risks in access policies.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-memory"></i></div>
+                        <h5>Compute Resource Security</h5>
+                        <p>Assessment of virtual machines, containers, and serverless functions for OS vulnerabilities, outdated images, and runtime misconfigurations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NIST Framework ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">NIST Compliance</span>
+                <h2>NIST Cybersecurity Framework</h2>
+                <p>Our platform maps all security findings to the five core functions of the NIST framework.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-search"></i></div>
+                        <h3>Identify</h3>
+                        <p>Asset and risk management</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-shield-halved"></i></div>
+                        <h3>Protect</h3>
+                        <p>Access control and data security</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-eye"></i></div>
+                        <h3>Detect</h3>
+                        <p>Continuous monitoring and anomalies</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-bolt"></i></div>
+                        <h3>Respond</h3>
+                        <p>Incident response and mitigation</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-rotate"></i></div>
+                        <h3>Recover</h3>
+                        <p>Recovery planning and improvements</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fas fa-chart-pie"></i></div>
+                        <h3>Report</h3>
+                        <p>Compliance status and insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Workflow ===== -->
+    <section class="section workflow">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Automated Pipeline</span>
+                <h2>Security Scanning Workflow</h2>
+                <p>From cloud resources to comprehensive security reports.</p>
+            </div>
+            <div class="workflow-timeline">
+                <div class="workflow-item" data-aos="fade-right">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-cloud"></i></div>
+                        <h4>Cloud Resources</h4>
+                        <p>Connect AWS, Azure, or GCP accounts securely.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-left">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-search"></i></div>
+                        <h4>Configuration Scan</h4>
+                        <p>Automated scanning of all cloud resources.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-right">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-bug"></i></div>
+                        <h4>Security Gap Detection</h4>
+                        <p>Identify vulnerabilities and misconfigurations.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-left">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-map"></i></div>
+                        <h4>NIST Mapping</h4>
+                        <p>Map findings to NIST framework functions.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-right">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-calculator"></i></div>
+                        <h4>Risk Calculation</h4>
+                        <p>Calculate security risk and compliance scores.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-left">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h4>Dashboard</h4>
+                        <p>Visualize security posture with interactive charts.</p>
+                    </div>
+                </div>
+                <div class="workflow-item" data-aos="fade-right">
+                    <div class="workflow-dot"></div>
+                    <div class="workflow-content">
+                        <div class="workflow-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4>Reports</h4>
+                        <p>Generate PDF reports for audits and stakeholders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA Section ===== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Experience the Power of GovernX</h2>
+            <p data-aos="fade-up" data-aos-delay="100">See our platform in action with a free demo of all features.</p>
+            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200">
+                <a href="register.html" class="btn btn-gradient me-3">
+                    <i class="fas fa-rocket me-2"></i>Start Free Trial
+                </a>
+                <a href="dashboard.html" class="btn btn-outline-cyan">
+                    <i class="fas fa-chart-line me-2"></i>View Live Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <h5>
+                        <i class="fas fa-shield-halved me-2" style="color: #00d4ff;"></i>
+                        GovernX
+                    </h5>
+                    <p style="color: #6b7280; font-size: 0.9rem;">
+                        Cloud Security Compliance Platform. Protecting organizations with intelligent security monitoring and NIST-aligned compliance.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Resources</h5>
+                    <ul class="footer-links">
+
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>security@governx.io</li>
+                        <li><i class="fas fa-phone me-2" style="color: #00d4ff;"></i>+1 (555) 123-4567</li>
+                        <li><i class="fas fa-location-dot me-2" style="color: #00d4ff;"></i>San Francisco, CA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GovernX. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">GitHub</a> | <a href="#">LinkedIn</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Back to Top Button ===== -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ===== Floating Chat Button ===== -->
+    <button id="chat-button" aria-label="Chat with us">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- ===== Chat Window ===== -->
+    <div id="chat-window">
+        <div class="chat-header">
+            <h6><i class="fas fa-robot me-2"></i>GovernX Assistant</h6>
+            <button class="chat-close" aria-label="Close chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-message bot">
+                Hello! Welcome to GovernX. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type your message...">
+            <button aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/theme.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
