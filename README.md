@@ -325,15 +325,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-## 👥 Contributors
-
-- **Project Lead** - Alex Lee
-- **Frontend Developer** - Sarah Mitchell
-- **Backend Developer** - James Chen
-- **Cloud Engineer** - Rachel Patel
-- **Security Analyst** - David Williams
-- **Documentation & Testing** - Maria Torres
-
 ---
 
 <div align="center">
